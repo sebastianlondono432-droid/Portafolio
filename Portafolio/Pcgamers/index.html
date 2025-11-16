@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>DrPope PC Builds - PCs Gamer a tu medida</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      background: #050816;
+      color: #f5f5f5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: #0b1220;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar-logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .navbar-logo span {
+      color: #00e6ff;
+    }
+
+    .navbar-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.95rem;
+    }
+
+    .navbar-links a {
+      opacity: 0.8;
+      transition: 0.2s;
+    }
+
+    .navbar-links a:hover {
+      opacity: 1;
+      color: #00e6ff;
+    }
+
+    /* HERO */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 60px 40px 40px;
+      gap: 40px;
+    }
+
+    .hero-text {
+      flex: 1 1 320px;
+      max-width: 600px;
+    }
+
+    .hero-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .hero-title span {
+      color: #00e6ff;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      color: #cbd5f5;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0,230,255,0.15);
+      border: 1px solid rgba(0,230,255,0.5);
+      color: #8be9ff;
+      margin-bottom: 10px;
+    }
+
+    .hero-cta {
+      margin-top: 15px;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #00e6ff, #7b61ff);
+      border: none;
+      color: #050816;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+      box-shadow: 0 0 20px rgba(0,230,255,0.4);
+      transition: 0.2s transform, 0.2s box-shadow;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(0,230,255,0.7);
+    }
+
+    .btn-outline {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: transparent;
+      color: #f5f5f5;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: #00e6ff;
+      color: #00e6ff;
+    }
+
+    .hero-image {
+      flex: 1 1 260px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .pc-card {
+      width: 260px;
+      height: 360px;
+      border-radius: 24px;
+      padding: 18px;
+      background: radial-gradient(circle at top, #1f2937, #020617);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 0 40px rgba(0,230,255,0.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pc-case {
+      height: 65%;
+      border-radius: 16px;
+      border: 1px solid rgba(148,163,184,0.4);
+      background: radial-gradient(circle at 20% 20%, #00e6ff, transparent 40%),
+                  radial-gradient(circle at 80% 30%, #7b61ff, transparent 45%),
+                  radial-gradient(circle at 50% 80%, #ff4b91, transparent 40%),
+                  #020617;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pc-case::after {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(15,23,42,0.7);
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.4);
+    }
+
+    .pc-info {
+      margin-top: 10px;
+    }
+
+    .pc-info h3 {
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+    }
+
+    .pc-info p {
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    /* SECCIÓN BUILDS */
+    .section {
+      padding: 20px 40px 40px;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: #9ca3af;
+      margin-bottom: 25px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .build-card {
+      background: #0b1220;
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid rgba(148,163,184,0.35);
+      box-shadow: 0 0 20px rgba(15,23,42,0.8);
+    }
+
+    .build-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 5px;
+    }
+
+    .build-tagline {
+      font-size: 0.85rem;
+      color: #9ca3af;
+      margin-bottom: 8px;
+    }
+
+    .build-specs {
+      font-size: 0.8rem;
+      line-height: 1.4;
+      color: #e5e7eb;
+      margin-bottom: 10px;
+    }
+
+    .build-price {
+      font-weight: 700;
+      color: #00e6ff;
+      margin-bottom: 10px;
+    }
+
+    /* SECCIÓN COMPONENTES DESTACADOS */
+    .components-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .chip {
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.4);
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      display: inline-flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15,23,42,0.9);
+    }
+
+    .chip-label {
+      opacity: 0.9;
+    }
+
+    .chip-badge {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(0,230,255,0.12);
+      color: #8be9ff;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(148,163,184,0.3);
+      padding: 15px 40px 25px;
+      font-size: 0.8rem;
+      color: #9ca3af;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    footer span {
+      opacity: 0.9;
+    }
+
+    footer strong {
+      color: #e5e7eb;
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        padding: 12px 18px;
+      }
+      .hero {
+        padding: 40px 20px 20px;
+      }
+      .section {
+        padding: 20px;
+      }
+      footer {
+        padding: 15px 20px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="navbar-logo">
+      DrPope <span>PC Builds</span>
+    </div>
+    <nav class="navbar-links">
+      <a href="#builds">Builds</a>
+      <a href="#componentes">Componentes</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-badge">PCs gamer personalizadas para cada jugador</div>
+      <h1 class="hero-title">
+        Montamos la <span>PC de tus sueños</span>
+      </h1>
+      <p class="hero-subtitle">
+        Desde setups de entrada hasta monstruos 4K. Elegimos componentes equilibrados,
+        optimizados para gaming, streaming y creación de contenido.
+      </p>
+
+      <div class="hero-cta">
+        <button class="btn-primary">Ver builds recomendadas</button>
+        <button class="btn-outline">Solicitar una cotización</button>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <div class="pc-card">
+        <div class="pc-case"></div>
+        <div class="pc-info">
+          <h3>Build “Neon Storm”</h3>
+          <p>Ryzen 7 · RTX 4070 · 32GB RAM · 1TB NVMe</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILDS RECOMENDADAS -->
+  <section id="builds" class="section">
+    <h2 class="section-title">Builds recomendadas</h2>
+    <p class="section-subtitle">
+      Tres configuraciones pensadas para diferentes presupuestos y experiencia gamer.
+    </p>
+
+    <div class="cards-grid">
+      <article class="build-card">
+        <h3>Starter Gamer</h3>
+        <p class="build-tagline">1080p competitivo sin romper el bolsillo.</p>
+        <p class="build-specs">
+          • CPU: Ryzen 5 5600G<br>
+          • GPU: RTX 3050<br>
+          • RAM: 16GB DDR4<br>
+          • Almacenamiento: 500GB NVMe
+        </p>
+        <p class="build-price">Desde 900 €</p>
+        <button class="btn-outline">Ver detalles</button>
+      </article>
+
+      <article class="build-card">
+        <h3>Streaming Pro</h3>
+        <p class="build-tagline">Pensada para jugar y streamear al mismo tiempo.</p>
+        <p class="build-specs">
+          • CPU: Ryzen 7 5800X<br>
+          • GPU: RTX 4070<br>
+          • RAM: 32GB DDR4<br>
+          • Almacenamiento: 1TB NVMe
+        </p>
+        <p class="build-price">Desde 1.800 €</p>
+        <button class="btn-outline">Ver detalles</button>
+      </article>
+
+      <article class="build-card">
+        <h3>4K Ultra Beast</h3>
+        <p class="build-tagline">Experiencia 4K ultra con ray tracing.</p>
+        <p class="build-specs">
+          • CPU: Ryzen 9 7900X<br>
+          • GPU: RTX 4090<br>
+          • RAM: 64GB DDR5<br>
+          • Almacenamiento: 2TB NVMe
+        </p>
+        <p class="build-price">Desde 3.500 €</p>
+        <button class="btn-outline">Ver detalles</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- COMPONENTES DESTACADOS -->
+  <section id="componentes" class="section">
+    <h2 class="section-title">Componentes destacados</h2>
+    <p class="section-subtitle">
+      Seleccionamos los componentes más equilibrados según tu uso: competitivo, single player, streaming o creación de contenido.
+    </p>
+
+    <div class="components-grid">
+      <div class="chip">
+        <span class="chip-label">CPUs AMD Ryzen</span>
+        <span class="chip-badge">Multitarea & gaming</span>
+      </div>
+      <div class="chip">
+        <span class="chip-label">GPUs NVIDIA RTX</span>
+        <span class="chip-badge">Ray tracing</span>
+      </div>
+      <div class="chip">
+        <span class="chip-label">SSD NVMe Gen4</span>
+        <span class="chip-badge">Carga ultra rápida</span>
+      </div>
+      <div class="chip">
+        <span class="chip-label">DDR4 / DDR5 32-64GB</span>
+        <span class="chip-badge">Juegos + stream</span>
+      </div>
+      <div class="chip">
+        <span class="chip-label">Fuentes 80+ Gold</span>
+        <span class="chip-badge">Estables y seguras</span>
+      </div>
+      <div class="chip">
+        <span class="chip-label">Refrigeración líquida</span>
+        <span class="chip-badge">OC silencioso</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="section">
+    <h2 class="section-title">¿Quieres tu propia build?</h2>
+    <p class="section-subtitle">
+      Envíanos las características de los juegos que más juegas, tu presupuesto
+      y si también quieres hacer streaming. Te sugerimos la mejor combinación.
+    </p>
+
+    <p style="font-size: 0.95rem; color: #e5e7eb;">
+      📩 Escribe a: <strong>drpopebuilds@gmail.com.com</strong><br>
+      💬 También puedes contactarme como <strong>Dr pope uribe</strong> en Discord.
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>&copy; 2025 DrPope PC Builds. Todos los derechos reservados.</span>
+    <span>Proyecto portafolio – PC gamer & componentes.</span>
+  </footer>
+
+</body>
+</html>

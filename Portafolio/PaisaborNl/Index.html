@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Paisabor.NL</title>
+
+    <!-- Fuente Nunito Sans de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+
+    <style>
+        /* ====== ESTILOS GENERALES ====== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito Sans', sans-serif;
+            background: #f7f7f7;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ====== NAVBAR ====== */
+        .navbar-paisabor {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 30px;
+            background: linear-gradient(to right, #FCD116 33%, #003893 33% 66%, #CE1126 66%);
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-paisabor .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .navbar-paisabor .logo img {
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid white;
+            object-fit: cover;
+        }
+
+        .navbar-paisabor .logo h1 {
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        .navbar-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .navbar-links a {
+            color: white;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+        }
+
+        .navbar-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: width 0.3s ease;
+        }
+
+        .navbar-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Responsive navbar */
+        @media (max-width: 768px) {
+            .navbar-paisabor {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .navbar-links {
+                flex-wrap: wrap;
+                justify-content: flex-start;
+            }
+        }
+
+        /* ====== HERO / ENCABEZADO PRINCIPAL ====== */
+        .hero {
+            min-height: 70vh;
+            padding: 60px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top, #ffe082 0, #f7f7f7 50%, #f0f0f0 100%);
+        }
+
+        .hero-contenido {
+            max-width: 900px;
+            text-align: center;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-contenido h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: #CE1126;
+        }
+
+        .hero-contenido h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #003893;
+        }
+
+        .hero-contenido p {
+            line-height: 1.7;
+            font-size: 1.05rem;
+            margin-bottom: 25px;
+        }
+
+        .hero-botones {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primario,
+        .btn-secundario {
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-primario {
+            background-color: #CE1126;
+            color: white;
+            box-shadow: 0 4px 10px rgba(206, 17, 38, 0.4);
+        }
+
+        .btn-primario:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(206, 17, 38, 0.6);
+            background-color: #b30f21;
+        }
+
+        .btn-secundario {
+            background-color: white;
+            color: #003893;
+            border: 1px solid #003893;
+        }
+
+        .btn-secundario:hover {
+            background-color: #003893;
+            color: white;
+        }
+
+        /* ====== SECCIÓN SERVICIOS ====== */
+        .seccion {
+            padding: 50px 20px;
+        }
+
+        .seccion h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2rem;
+            color: #003893;
+        }
+
+        .seccion-subtitulo {
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .tarjetas {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .tarjeta {
+            background: white;
+            border-radius: 18px;
+            padding: 20px 22px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .tarjeta h3 {
+            margin-bottom: 10px;
+            font-size: 1.25rem;
+            color: #CE1126;
+        }
+
+        .tarjeta p {
+            font-size: 0.98rem;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* ====== FOOTER ====== */
+        footer {
+            margin-top: 40px;
+            background-color: #111;
+            color: #eee;
+            text-align: center;
+            padding: 20px 15px;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #FCD116;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Barra de navegación -->
+    <div class="navbar-paisabor">
+        <div class="logo">
+            <!-- Asegúrate de que logo.jpg esté en la MISMA carpeta que este HTML -->
+            <img src="logo.jpg" alt="Logo Paisabor" />
+            <h1>Paisabor</h1>
+        </div>
+        <div class="navbar-links">
+            <a href="index.html">Home</a>
+            <a href="eventos.html">Eventos</a>
+            <a href="productos.html">Productos</a>
+            <a href="fotos.html">Fotos</a>
+            <a href="contacto.html">Contacto</a>
+            <a href="carrito.html">🛒</a>
+        </div>
+    </div>
+
+    <!-- HERO / CONTENIDO PRINCIPAL -->
+    <section class="hero">
+        <div class="hero-contenido">
+            <h2>Welkom bij PAISABOR</h2>
+            <h3>El sabor de casa, directo a tus eventos</h3>
+            <p>
+                Somos un catering especializado en la cocina tradicional colombiana,
+                con énfasis en los sabores de Antioquia. Llevamos a tus fiestas,
+                festivales y eventos empresariales el auténtico sabor de hogar,
+                con recetas caseras, ingredientes frescos y mucho amor.
+            </p>
+
+            <div class="hero-botones">
+                <a href="contacto.html">
+                    <button class="btn-primario">Solicitar información</button>
+                </a>
+                <a href="productos.html">
+                    <button class="btn-secundario">Ver nuestro menú</button>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN SERVICIOS / QUÉ OFRECEMOS -->
+    <section class="seccion">
+        <h2>¿Qué ofrecemos?</h2>
+        <p class="seccion-subtitulo">
+            Adaptamos nuestra oferta a tu evento: familiar, empresarial o festival.
+        </p>
+
+        <div class="tarjetas">
+            <div class="tarjeta">
+                <h3>Catering para eventos</h3>
+                <p>
+                    Organizamos el catering completo para cumpleaños, bodas, bautizos
+                    y celebraciones especiales, con una selección de platos típicos colombianos.
+                </p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Festivales y mercados</h3>
+                <p>
+                    Participamos en ferias y festivales llevando nuestro food stand,
+                    ideal para compartir la gastronomía colombiana con un público variado.
+                </p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Eventos empresariales</h3>
+                <p>
+                    Desayunos, almuerzos y coffee breaks con un toque latino,
+                    perfectos para sorprender a tus clientes o equipo de trabajo.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2025 Paisabor.NL · Para más información escríbenos a
+        <a href="mailto:info@paisabor.nl">info@paisabor.nl</a>
+    </footer>
+</body>
+</html>
